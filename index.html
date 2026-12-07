@@ -13,7 +13,7 @@
   var K = 'dh_k', p = null, m = /[#&]k=([^&]+)/.exec(location.hash || '');
   if(m){ p = decodeURIComponent(m[1]); try{ localStorage.setItem(K, p); }catch(e){} }
   if(!p){ try{ p = localStorage.getItem(K); }catch(e){} }
-  location.replace('/dallyeora-hangul/' + (p ? '#k=' + encodeURIComponent(p) : ''));
+  location.replace('/learn-korean/' + (p ? '#k=' + encodeURIComponent(p) : ''));
 })();
 </script>
 </head>
