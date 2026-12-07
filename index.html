@@ -13,10 +13,7 @@
   var K = 'dh_k', p = null, m = /[#&]k=([^&]+)/.exec(location.hash || '');
   if(m){ p = decodeURIComponent(m[1]); try{ localStorage.setItem(K, p); }catch(e){} }
   if(!p){ try{ p = localStorage.getItem(K); }catch(e){} }
-  var h = p ? '#k=' + encodeURIComponent(p) : '';
-  /* 2026-12-07 — 게임 주소가 /learn-korean/ 으로 바뀜(런 코리안). 바뀌기 전에는 옛 주소로. */
-  fetch('/learn-korean/', {method:'HEAD', cache:'no-store'}).then(function(r){ location.replace((r.ok ? '/learn-korean/' : '/dallyeora-hangul/') + h); },
-    function(){ location.replace('/learn-korean/' + h); });
+  location.replace('/dallyeora-hangul/' + (p ? '#k=' + encodeURIComponent(p) : ''));
 })();
 </script>
 </head>
