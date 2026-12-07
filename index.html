@@ -6,16 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>런 코리안</title>
 <style>html,body{margin:0;height:100%;background:#283c9c}</style>
-<script>
-/* 대문 주소 → 바로 게임으로 넘김.
-   QR의 #k=열쇠를 이 기기에 기억(dh_k)하고 게임으로 넘김. 인쇄한 QR 그대로. */
-(function(){
-  var K = 'dh_k', p = null, m = /[#&]k=([^&]+)/.exec(location.hash || '');
-  if(m){ p = decodeURIComponent(m[1]); try{ localStorage.setItem(K, p); }catch(e){} }
-  if(!p){ try{ p = localStorage.getItem(K); }catch(e){} }
-  location.replace('/learn-korean/' + (p ? '#k=' + encodeURIComponent(p) : ''));
-})();
-</script>
+<!-- 2026-12-07 다니엘 님 "그래 막자": 예전 QR(대문·옛 게임 주소)로는 게임에 들어가지 않음. 새 QR은 /learn-korean/ 을 바로 엶. -->
 </head>
 <body></body>
 </html>
